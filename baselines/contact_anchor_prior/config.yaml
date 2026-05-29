@@ -1,0 +1,60 @@
+dataset:
+  split: epitope_group
+  cdr: H3
+  scheme: imgt
+  contact_cutoff: 8.0
+  max_antigen_residues: 512
+  max_framework_residues: 256
+  use_sample_cache: true
+  refresh_sample_cache: false
+  sample_cache_dir: null
+
+model:
+  architecture: deepsets
+  aa_embed_dim: 24
+  cdr_embed_dim: 16
+  hidden_dim: 128
+  context_dim: 128
+  dropout: 0.1
+  max_cdr_length: 40
+  num_layers: 4
+  k_neighbors: 32
+  query_context_neighbors: 16
+  coord_residual_scale: 0.25
+
+training:
+  seed: 42
+  gpu: 0
+  lr: 0.001
+  weight_decay: 0.00001
+  batch_size: 32
+  max_epoch: 30
+  grad_clip: 1.0
+  num_workers: 4
+
+loss:
+  positive_weight: auto
+  coord_loss: gaussian_nll
+  lambda_coord: 1.0
+  lambda_bond: 0.02
+  lambda_ca_bond: 0.0
+  lambda_omega: 0.0
+  lambda_phi_psi: 0.0
+  target_bond_length: 3.8
+
+inference:
+  contact_threshold: 0.5
+  sigma_threshold: 1.5
+  clash_cutoff: 3.0
+  gaussian_std_scale: 0.25
+
+callbacks:
+  early_stopping:
+    patience: 8
+    mode: min
+  checkpoint:
+    mode: min
+
+wandb:
+  enabled: false
+  project: chimera_baselines

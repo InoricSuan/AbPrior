@@ -1,0 +1,22 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Runtime outputs
+example/outputs/
+example/predictions/
+
+# Logs and local run artifacts
+*.log
+wandb/
+.cache/
+
+# Local environments
+.env
+.venv/
+
+# OS/editor files
+.DS_Store
+.vscode/
+.idea/

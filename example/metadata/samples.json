@@ -1,0 +1,38 @@
+{
+  "description": "Small CHIMERA-Bench H3 example that loads packaged DeepSets, EGNN, and dyMEAN checkpoints and runs fresh inference.",
+  "split": "epitope_group",
+  "cdr_type": "H3",
+  "samples": [
+    {
+      "complex_id": "7zr9_D_E_C",
+      "tag": "long_h3_case",
+      "note": "Long H3; useful for comparing the effect of EGNN-prior template initialization."
+    },
+    {
+      "complex_id": "7n3c_H_L_C",
+      "tag": "long_h3_case",
+      "note": "Long H3; useful for comparing interface behavior between dyMEAN variants."
+    },
+    {
+      "complex_id": "8tp9_H_L_A",
+      "tag": "prior_sensitive_case",
+      "note": "EGNN-prior initialization gives a visibly different H3 generation result."
+    },
+    {
+      "complex_id": "4xmp_H_L_G",
+      "tag": "prior_sensitive_case",
+      "note": "Compact example for checking whether prior initialization changes interface metrics."
+    }
+  ],
+  "prediction_sets": {
+    "contact_anchor_prior/deepsets_closed_raw": "DeepSets contact-anchor prior with backbone geometry regularization and closed-raw post-processing.",
+    "contact_anchor_prior/egnn_closed_raw": "EGNN contact-anchor prior with backbone geometry regularization and closed-raw post-processing.",
+    "dymean/linear_init": "Vanilla dyMEAN using linear interpolation initialization.",
+    "dymean/egnn_prior_init": "dyMEAN trained with EGNN-prior initialization."
+  },
+  "notes": [
+    "run_example.py loads the packaged checkpoints and writes fresh prediction .pt files under example/outputs/.",
+    "DeepSets and EGNN prior examples use the same geometry-regularized closed-raw post-processing mode so the architecture-level initialization difference is visible.",
+    "Exported PDB files are CA-only complexes for quick visualization. They replace native H3 CA coordinates with the generated H3 CA trace and keep the native antibody framework and antigen CA trace."
+  ]
+}
